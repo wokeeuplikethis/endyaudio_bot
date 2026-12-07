@@ -40,5 +40,6 @@
 
 
 /* Compact editorial section heading */
-.works-heading{margin:0 0 22px;font-family:var(--sans);font-size:clamp(28px,4.2vw,44px);font-weight:800;line-height:.9;letter-spacing:-.085em;color:var(--ink)}
-@media(max-width:700px){.works-heading{font-size:32px;margin-bottom:18px}}
+.works-section{padding-top:14px}
+.works-heading{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:clamp(28px,4.2vw,44px);font-weight:800;line-height:.9;letter-spacing:-.075em;color:var(--ink);-webkit-text-stroke:.45px currentColor}
+@media(max-width:700px){.works-section{padding-top:10px}.works-heading{font-size:32px;margin-bottom:20px;padding-bottom:15px}}
