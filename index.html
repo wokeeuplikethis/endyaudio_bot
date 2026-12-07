@@ -18,8 +18,6 @@
       <a class="brand" href="#" aria-label="ENDYAUDIO home">ENDYAUDIO<sup>®</sup></a>
       <div class="top-meta">
         <span class="availability">SOUND ENGINEER / PRODUCER</span>
-        <a href="#works">WORKS</a>
-        <a href="#contact">CONTACT</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
         </button>
@@ -27,57 +25,8 @@
     </header>
 
     <main>
-      <section class="works-section" id="works" aria-labelledby="worksTitle">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">ENDYAUDIO® / PORTFOLIO</p>
-            <h1 id="worksTitle">Selected works<span class="title-dot">.</span></h1>
-          </div>
-          <div class="project-total"><strong id="projectCount">04</strong><span>PROJECTS</span></div>
-        </div>
-
-        <div class="toolbar" role="search">
-          <label class="search-box">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input id="projectSearch" type="search" placeholder="Поиск по артисту или треку" autocomplete="off" aria-label="Поиск проектов">
-            <kbd>/</kbd>
-          </label>
-          <label class="sort-box">
-            <span>СОРТИРОВКА</span>
-            <select id="sortProjects" aria-label="Сортировка проектов">
-              <option value="newest">Сначала новые</option>
-              <option value="oldest">Сначала старые</option>
-              <option value="az">По названию</option>
-            </select>
-          </label>
-        </div>
-
+      <section class="works-section" id="works" aria-label="Selected works">
         <div class="projects" id="projects" aria-live="polite"></div>
-        <div class="empty-state" id="emptyState" hidden>
-          <span>НИЧЕГО НЕ НАЙДЕНО</span>
-          <p>Попробуй изменить запрос.</p>
-          <button type="button" id="clearSearch">Сбросить поиск ↗</button>
-        </div>
-      </section>
-
-      <section class="about" id="about">
-        <div>
-          <p class="eyebrow">ABOUT / 01</p>
-          <h2>Работаю над звуком.<br>От идеи до релиза.</h2>
-        </div>
-        <p class="about-copy">Продакшн, запись и сведение музыки. В каждом проекте указано, какую часть работы я выполнил.</p>
-      </section>
-
-      <section class="contact" id="contact">
-        <div>
-          <p class="eyebrow">HAVE A PROJECT?</p>
-          <h2>LET'S TALK<span class="title-dot">.</span></h2>
-        </div>
-        <nav class="contact-links" aria-label="Contact links">
-          <a href="https://t.me/yourname" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-          <a href="https://soundcloud.com/yourname" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
-          <a href="mailto:hello@example.com">Email ↗</a>
-        </nav>
       </section>
     </main>
 
