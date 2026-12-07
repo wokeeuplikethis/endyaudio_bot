@@ -1,5 +1,20 @@
 const projects = [
-  { id:1, artist:"ARTIST NAME", track:"TRACK TITLE", year:"2026", release:"Single release", role:"Production & vocal mixing", tags:["PROD","MIX"], cover:"img/work-01.svg", link:"", alt:"Abstract monochrome artwork for project one" },
+  {
+    id:1, artist:"ICEGERGERT", track:"Глаз Бога", year:"2026", release:"Album · 13 tracks",
+    role:"Beat production — 3 tracks", tags:["PROD"], cover:"https://the-flow.ru/uploads/images/resize/600x600/adaptiveResize/03/39/86/59/68/5c7cc1440cd7.jpg",
+    link:"https://band.link/xqRSs", alt:"Обложка альбома ICEGERGERT — Глаз Бога",
+    tracks:[
+      {title:"Маршал", artists:"ICEGERGERT", youtube:"https://www.youtube.com/watch?v=HCLhP20XbxM"},
+      {title:"Попадаю в цель", artists:"ICEGERGERT, JEEMBO", youtube:"https://www.youtube.com/watch?v=fo7VRCVKV20"},
+      {title:"Бардак", artists:"ICEGERGERT, Boulevard Depo", youtube:"https://www.youtube.com/watch?v=YU-PyUmpwG8"}
+    ],
+    platforms:[
+      {name:"Spotify",url:"https://open.spotify.com/album/3Ku3iyowXemmoTzijZe91l"},
+      {name:"Яндекс Музыка",url:"https://music.yandex.ru/album/40626387"},
+      {name:"VK Музыка",url:"https://band.link/xqRSs"},
+      {name:"YouTube Music",url:"https://music.youtube.com/playlist?list=OLAK5uy_nwb1ERJ3FRXQ3Dz1SN_rmhq1aopcTn3LU"}
+    ]
+  },
   { id:2, artist:"ARTIST NAME", track:"TRACK TITLE", year:"2026", release:"Single release", role:"Vocal mixing", tags:["MIX"], cover:"img/work-02.svg", link:"", alt:"Abstract monochrome artwork for project two" },
   { id:3, artist:"ARTIST NAME", track:"TRACK TITLE", year:"2025", release:"Single release", role:"Beat production", tags:["PROD"], cover:"img/work-03.svg", link:"", alt:"Abstract monochrome artwork for project three" },
   { id:4, artist:"ARTIST NAME", track:"TRACK TITLE", year:"2025", release:"Studio session", role:"Vocal recording", tags:["REC"], cover:"img/work-04.svg", link:"", alt:"Abstract monochrome artwork for project four" }
@@ -48,6 +63,23 @@ function openProject(project){
   const link=document.getElementById("dialogLink");
   link.hidden=!project.link;
   link.href=project.link||"#";
+  const platforms=document.getElementById("dialogPlatforms");
+  platforms.replaceChildren(...(project.platforms||[]).map(item=>{
+    const a=document.createElement("a"); a.href=item.url; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent=item.name+" ↗"; return a;
+  }));
+  document.getElementById("dialogPlatformsWrap").hidden=!(project.platforms&&project.platforms.length);
+  const trackList=document.getElementById("dialogTracks");
+  trackList.replaceChildren(...(project.tracks||[]).map((track,i)=>{
+    const row=document.createElement("div"); row.className="dialog-track";
+    const number=document.createElement("span"); number.className="dialog-track-number"; number.textContent=String(i+1).padStart(2,"0");
+    const info=document.createElement("div"); info.className="dialog-track-info";
+    const title=document.createElement("strong"); title.textContent=track.title;
+    const artists=document.createElement("span"); artists.textContent=track.artists;
+    info.append(title,artists);
+    const yt=document.createElement("a"); yt.href=track.youtube; yt.target="_blank"; yt.rel="noopener noreferrer"; yt.textContent="YouTube ↗";
+    row.append(number,info,yt); return row;
+  }));
+  document.getElementById("dialogTracksWrap").hidden=!(project.tracks&&project.tracks.length);
   dialog.showModal();
 }
 function createProject(project,index){
