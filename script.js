@@ -2,12 +2,12 @@ const projects = [
   {
     id: 1, artist: "ICEGERGERT", track: "Глаз Бога", year: "2026", release: "Album · 13 tracks",
     role: "Beat production — 3 tracks", tags: ["PROD"],
-    cover: "https://the-flow.ru/uploads/images/resize/600x600/adaptiveResize/03/39/86/59/68/5c7cc1440cd7.jpg",
+    cover: "https://images.genius.com/8536dfe13045e4ff39adc2ef389e5b0d.1000x1000x1.png",
     link: "https://band.link/xqRSs", alt: "Обложка альбома ICEGERGERT — Глаз Бога",
     tracks: [
-      { title: "Маршал", artists: "ICEGERGERT", youtube: "https://www.youtube.com/watch?v=HCLhP20XbxM" },
-      { title: "Попадаю в цель", artists: "ICEGERGERT, JEEMBO", youtube: "https://www.youtube.com/watch?v=fo7VRCVKV20" },
-      { title: "Бардак", artists: "ICEGERGERT, Boulevard Depo", youtube: "https://www.youtube.com/watch?v=YU-PyUmpwG8" }
+      { title: "Маршал", artists: "ICEGERGERT", genius: "https://genius.com/search?q=ICEGERGERT%20%D0%9C%D0%B0%D1%80%D1%88%D0%B0%D0%BB" },
+      { title: "Попадаю в цель", artists: "ICEGERGERT, JEEMBO", genius: "https://genius.com/search?q=ICEGERGERT%20%D0%9F%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0%D1%8E%20%D0%B2%20%D1%86%D0%B5%D0%BB%D1%8C" },
+      { title: "Бардак", artists: "ICEGERGERT, Boulevard Depo", genius: "https://genius.com/search?q=ICEGERGERT%20%D0%91%D0%B0%D1%80%D0%B4%D0%B0%D0%BA" }
     ],
     platforms: [
       { name: "Spotify", url: "https://open.spotify.com/album/3Ku3iyowXemmoTzijZe91l" },
@@ -80,8 +80,8 @@ function openProject(project) {
     const title = document.createElement("strong"); title.textContent = track.title;
     const artists = document.createElement("span"); artists.textContent = track.artists;
     info.append(title, artists);
-    const yt = document.createElement("a"); yt.href = track.youtube; yt.target = "_blank"; yt.rel = "noopener noreferrer"; yt.textContent = "YouTube ↗";
-    row.append(number, info, yt);
+    const genius = document.createElement("a"); genius.href = track.genius; genius.target = "_blank"; genius.rel = "noopener noreferrer"; genius.textContent = "Genius ↗";
+    row.append(number, info, genius);
     return row;
   }));
   document.getElementById("dialogTracksWrap").hidden = !(project.tracks && project.tracks.length);
