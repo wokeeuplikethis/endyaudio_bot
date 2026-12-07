@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f2f1ed">
   <meta name="description" content="ENDYAUDIO — selected music production, mixing and recording works.">
-  <title>ENDYAUDIO® — Selected Works</title>
+  <title>ENDYAUDIO® — Works</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="ENDYAUDIO home">ENDYAUDIO<sup>®</sup></a>
       <div class="top-meta">
-        <span class="availability">INDEPENDENT SOUND</span>
+        <span class="availability">SOUND ENGINEER / PRODUCER</span>
         <a href="#works">WORKS</a>
         <a href="#contact">CONTACT</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
@@ -27,34 +27,51 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div>
-          <p class="kicker">SOUND ENGINEER / MUSIC PRODUCTION</p>
-          <h1>SELECTED<br><span>WORKS.</span></h1>
-        </div>
-        <p class="hero-note"><strong>ENDYAUDIO® — MUSIC PORTFOLIO</strong>Избранные музыкальные проекты. Продакшн, сведение и запись — от идеи до финального звучания.</p>
-      </section>
-
-      <section id="works" aria-labelledby="worksTitle">
+      <section class="works-section" id="works" aria-labelledby="worksTitle">
         <div class="section-head">
-          <h2 id="worksTitle">01 / SELECTED PROJECTS</h2>
-          <span class="section-count">PORTFOLIO — 2025 / 26</span>
+          <div>
+            <p class="eyebrow">ENDYAUDIO® / PORTFOLIO</p>
+            <h1 id="worksTitle">Selected works<span class="title-dot">.</span></h1>
+          </div>
+          <div class="project-total"><strong id="projectCount">04</strong><span>PROJECTS</span></div>
         </div>
+
+        <div class="toolbar" role="search">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="projectSearch" type="search" placeholder="Поиск по артисту или треку" autocomplete="off" aria-label="Поиск проектов">
+            <kbd>/</kbd>
+          </label>
+          <label class="sort-box">
+            <span>СОРТИРОВКА</span>
+            <select id="sortProjects" aria-label="Сортировка проектов">
+              <option value="newest">Сначала новые</option>
+              <option value="oldest">Сначала старые</option>
+              <option value="az">По названию</option>
+            </select>
+          </label>
+        </div>
+
         <div class="projects" id="projects" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>НИЧЕГО НЕ НАЙДЕНО</span>
+          <p>Попробуй изменить запрос.</p>
+          <button type="button" id="clearSearch">Сбросить поиск ↗</button>
+        </div>
       </section>
 
       <section class="about" id="about">
         <div>
-          <p class="kicker">02 / APPROACH</p>
-          <h2>Каждый проект — свой звук.</h2>
+          <p class="eyebrow">ABOUT / 01</p>
+          <h2>Работаю над звуком.<br>От идеи до релиза.</h2>
         </div>
-        <div class="about-copy">Работаю с музыкой на разных этапах: создаю инструменталы, записываю вокал и довожу материал до финального звучания. В каждой работе отмечено, за что именно я отвечал.</div>
+        <p class="about-copy">Продакшн, запись и сведение музыки. В каждом проекте указано, какую часть работы я выполнил.</p>
       </section>
 
       <section class="contact" id="contact">
         <div>
-          <p class="kicker">03 / GET IN TOUCH</p>
-          <h2>LET'S MAKE<br>SOMETHING.</h2>
+          <p class="eyebrow">HAVE A PROJECT?</p>
+          <h2>LET'S TALK<span class="title-dot">.</span></h2>
         </div>
         <nav class="contact-links" aria-label="Contact links">
           <a href="https://t.me/yourname" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
@@ -66,8 +83,21 @@
 
     <footer class="footer">
       <span>ENDYAUDIO® / INDEPENDENT SOUND</span>
-      <span>© <span id="year"></span> — ALL RIGHTS RESERVED</span>
+      <span>© <span id="year"></span></span>
     </footer>
   </div>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Закрыть окно">×</button>
+    <div class="dialog-art"><img id="dialogImage" src="" alt=""></div>
+    <div class="dialog-content">
+      <p class="eyebrow" id="dialogEyebrow">PROJECT DETAILS</p>
+      <h2 id="dialogTitle"></h2>
+      <p class="dialog-release" id="dialogRelease"></p>
+      <div class="dialog-role"><span>MY ROLE</span><strong id="dialogRole"></strong></div>
+      <div class="tags" id="dialogTags"></div>
+      <a class="dialog-link" id="dialogLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть релиз <span>↗</span></a>
+    </div>
+  </dialog>
 </body>
 </html>
