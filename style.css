@@ -37,3 +37,8 @@
 /* Header + cards only */
 .top-meta{gap:18px}
 @media(max-width:700px){.works-section{padding-top:24px}}
+
+
+/* Compact editorial section heading */
+.works-heading{margin:0 0 22px;font-family:var(--sans);font-size:clamp(28px,4.2vw,44px);font-weight:800;line-height:.9;letter-spacing:-.085em;color:var(--ink)}
+@media(max-width:700px){.works-heading{font-size:32px;margin-bottom:18px}}
