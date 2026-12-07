@@ -23,13 +23,7 @@ const projects = [
 const root=document.documentElement;
 const grid=document.getElementById("projects");
 const themeButton=document.getElementById("themeToggle");
-const search=document.getElementById("projectSearch");
-const sort=document.getElementById("sortProjects");
-const count=document.getElementById("projectCount");
-const empty=document.getElementById("emptyState");
 const dialog=document.getElementById("projectDialog");
-const yearNode=document.getElementById("year");
-yearNode.textContent=new Date().getFullYear();
 
 function setTheme(theme){
   root.dataset.theme=theme;
@@ -112,15 +106,7 @@ function createProject(project,index){
   return article;
 }
 function renderProjects(){
-  const query=search.value.trim().toLowerCase();
-  let filtered=projects.filter(p=>[p.artist,p.track,p.year,p.release,p.role,...p.tags].join(" ").toLowerCase().includes(query));
-  if(sort.value==="oldest") filtered.sort((a,b)=>a.year.localeCompare(b.year)||a.id-b.id);
-  else if(sort.value==="az") filtered.sort((a,b)=>`${a.artist} ${a.track}`.localeCompare(`${b.artist} ${b.track}`));
-  else filtered.sort((a,b)=>b.year.localeCompare(a.year)||a.id-b.id);
-  grid.replaceChildren(...filtered.map(createProject));
-  count.textContent=String(filtered.length).padStart(2,"0");
-  empty.hidden=filtered.length!==0;
-  grid.hidden=filtered.length===0;
+  grid.replaceChildren(...projects.map(createProject));
   observeCards();
 }
 let observer;
@@ -132,13 +118,9 @@ function observeCards(){
   }),{threshold:.08});
   document.querySelectorAll(".project").forEach(card=>observer.observe(card));
 }
-search.addEventListener("input",renderProjects);
-sort.addEventListener("change",renderProjects);
-document.getElementById("clearSearch").addEventListener("click",()=>{search.value="";renderProjects();search.focus()});
 document.getElementById("dialogClose").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
 document.addEventListener("keydown",event=>{
-  if(event.key==="/" && !dialog.open && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){event.preventDefault();search.focus()}
   if(event.key==="Escape" && dialog.open)dialog.close();
 });
 renderProjects();
